@@ -1,48 +1,36 @@
-import React, { Suspense, lazy } from 'react';
+import React from 'react';
 import {
   coreCapabilities,
   profile,
-  type ExperienceLayerId,
   type SystemLayerId,
 } from '../data/resume';
 import { ArrowDownIcon, DownloadIcon, MailIcon } from './Icons';
 import { SceneFallback } from './SceneFallback';
 
-const CloudSceneViewport = lazy(() =>
-  import('../scene/CloudSceneViewport').then((mod) => ({ default: mod.CloudSceneViewport }))
-);
-
 interface HeroProps {
   activeCapability: SystemLayerId;
-  activeExperience: ExperienceLayerId;
-  activeSection: string;
   onSelectCapability: (id: SystemLayerId) => void;
   reducedMotion: boolean;
   isCompactViewport: boolean;
   webglSupported: boolean;
-  sceneHydrated: boolean;
+  showFullWorld3D: boolean;
 }
 
 export const Hero: React.FC<HeroProps> = ({
   activeCapability,
-  activeExperience,
-  activeSection,
   onSelectCapability,
   reducedMotion,
   isCompactViewport,
   webglSupported,
-  sceneHydrated,
+  showFullWorld3D,
 }) => {
   const activeItem =
     coreCapabilities.find((item) => item.id === activeCapability) ?? coreCapabilities[0];
 
-  const shouldRender3D =
-    sceneHydrated && webglSupported && !isCompactViewport && !reducedMotion;
-
   return (
-    <section id="hero" className="section-block" aria-labelledby="hero-heading">
+    <section id="hero" className="section-block section-hero" aria-labelledby="hero-heading">
       <div className="hero-grid">
-        <div>
+        <div className="hero-editorial-panel">
           <div className="hero-eyebrow">
             <span className="hero-eyebrow-dot" aria-hidden="true" />
             <span>{profile.subtitles.join(' · ')}</span>
@@ -99,32 +87,34 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
         </div>
 
-        <div
-          className={`scene-stage ${isCompactViewport ? 'scene-stage--compact' : ''}`}
-          aria-hidden="true"
-        >
-          <div className="scene-hud-top">
-            <span className="scene-badge">
-              <span className="scene-badge-indicator" />
-              <span>Cloud Systems in Motion</span>
-            </span>
-            <span className="scene-badge">{activeItem.nodeLabel}</span>
+        {/* Open 3D Spatial Framing on desktop; static architecture card on fallback/mobile */}
+        {showFullWorld3D ? (
+          <div className="hero-spatial-window" aria-hidden="true">
+            <div className="scene-hud-top">
+              <span className="scene-badge">
+                <span className="scene-badge-indicator" />
+                <span>Cloud Systems in Motion</span>
+              </span>
+              <span className="scene-badge">{activeItem.nodeLabel}</span>
+            </div>
+            <div className="scene-hud-bottom">
+              <span>Scroll to traverse 6 cloud zones</span>
+              <span>Interactive 3D Environment</span>
+            </div>
           </div>
+        ) : (
+          <div
+            className={`scene-stage ${isCompactViewport ? 'scene-stage--compact' : ''}`}
+            aria-hidden="true"
+          >
+            <div className="scene-hud-top">
+              <span className="scene-badge">
+                <span className="scene-badge-indicator" />
+                <span>Cloud Systems in Motion</span>
+              </span>
+              <span className="scene-badge">{activeItem.nodeLabel}</span>
+            </div>
 
-          {shouldRender3D ? (
-            <Suspense
-              fallback={
-                <SceneFallback activeCapability={activeCapability} reason="static" />
-              }
-            >
-              <CloudSceneViewport
-                activeCapability={activeCapability}
-                activeExperience={activeExperience}
-                activeSection={activeSection}
-                onSelectCapability={onSelectCapability}
-              />
-            </Suspense>
-          ) : (
             <SceneFallback
               activeCapability={activeCapability}
               reason={
@@ -137,13 +127,13 @@ export const Hero: React.FC<HeroProps> = ({
                   : 'static'
               }
             />
-          )}
 
-          <div className="scene-hud-bottom">
-            <span>5-Layer Cloud Architecture Core</span>
-            <span>Interactive HTML Controls</span>
+            <div className="scene-hud-bottom">
+              <span>5-Layer Cloud Architecture Core</span>
+              <span>Interactive HTML Controls</span>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

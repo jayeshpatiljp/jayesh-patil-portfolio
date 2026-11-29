@@ -2,7 +2,11 @@ import React from 'react';
 import { profile } from '../data/resume';
 import { DownloadIcon, MailIcon, PhoneIcon } from './Icons';
 
-export const Contact: React.FC = () => {
+interface ContactProps {
+  onFocusChange?: (focused: boolean) => void;
+}
+
+export const Contact: React.FC<ContactProps> = ({ onFocusChange }) => {
   return (
     <section id="contact" className="section-block" aria-labelledby="contact-heading">
       <div className="section-header">
@@ -17,7 +21,13 @@ export const Contact: React.FC = () => {
         </p>
       </div>
 
-      <div className="contact-card">
+      <div
+        className="contact-card"
+        onMouseEnter={() => onFocusChange?.(true)}
+        onMouseLeave={() => onFocusChange?.(false)}
+        onFocus={() => onFocusChange?.(true)}
+        onBlur={() => onFocusChange?.(false)}
+      >
         <div>
           <h3 className="contact-heading">
             Available for Senior Cloud &amp; Platform Engineering conversations

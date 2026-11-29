@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { Hero } from './components/Hero';
 import { ImpactMetrics } from './components/ImpactMetrics';
@@ -11,6 +11,12 @@ import {
   type ExperienceLayerId,
   type SystemLayerId,
 } from './data/resume';
+
+const CloudSceneViewport = lazy(() =>
+  import('./scene/CloudSceneViewport').then((mod) => ({
+    default: mod.CloudSceneViewport,
+  }))
+);
 
 function detectWebGLSupport(): boolean {
   if (typeof window === 'undefined') return false;
@@ -41,7 +47,10 @@ export const App: React.FC = () => {
   const [activeExperience, setActiveExperience] =
     useState<ExperienceLayerId>('alight');
   const [activeSection, setActiveSection] = useState<string>('hero');
-  const [reducedMotion, setReducedMotion] = useState<boolean>(getInitialReducedMotion);
+  const [contactFocused, setContactFocused] = useState<boolean>(false);
+  const [reducedMotion, setReducedMotion] = useState<boolean>(
+    getInitialReducedMotion
+  );
   const [isCompactViewport, setIsCompactViewport] = useState<boolean>(
     getInitialCompactViewport
   );
@@ -61,7 +70,6 @@ export const App: React.FC = () => {
     motionMq.addEventListener('change', syncMotion);
     viewportMq.addEventListener('change', syncViewport);
 
-    // Defer WebGL check & 3D scene mount until idle and only when desktop + motion enabled
     let idleId: number | undefined;
     let timerId: number | undefined;
     const hydrateScene = () => {
@@ -117,11 +125,34 @@ export const App: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
+  const showFullWorld3D =
+    sceneHydrated && webglSupported && !isCompactViewport && !reducedMotion;
+
+  const activeNavIndex = Math.max(
+    0,
+    navSections.findIndex((s) => s.id === activeSection)
+  );
+  const activeNavLabel = navSections[activeNavIndex]?.label ?? 'Overview';
+
   return (
     <>
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
+
+      {/* Full-viewport persistent 3D spatial world on desktop */}
+      {showFullWorld3D && (
+        <Suspense fallback={null}>
+          <CloudSceneViewport
+            activeCapability={activeCapability}
+            activeExperience={activeExperience}
+            activeSection={activeSection}
+            contactFocused={contactFocused}
+            onSelectCapability={setActiveCapability}
+            onWebGLFailure={() => setWebglSupported(false)}
+          />
+        </Suspense>
+      )}
 
       <div className="app-shell">
         <Sidebar activeSection={activeSection} />
@@ -130,13 +161,11 @@ export const App: React.FC = () => {
           <div className="main-inner">
             <Hero
               activeCapability={activeCapability}
-              activeExperience={activeExperience}
-              activeSection={activeSection}
               onSelectCapability={setActiveCapability}
               reducedMotion={reducedMotion}
               isCompactViewport={isCompactViewport}
               webglSupported={webglSupported}
-              sceneHydrated={sceneHydrated}
+              showFullWorld3D={showFullWorld3D}
             />
             <ImpactMetrics />
             <Skills
@@ -148,10 +177,20 @@ export const App: React.FC = () => {
               onActiveExperienceChange={setActiveExperience}
             />
             <Credentials reducedMotion={reducedMotion} />
-            <Contact />
+            <Contact onFocusChange={setContactFocused} />
           </div>
         </main>
       </div>
+
+      {/* Subtle desktop spatial chapter indicator */}
+      {showFullWorld3D && (
+        <div className="spatial-hud-pill" aria-hidden="true">
+          <span className="scene-badge-indicator" />
+          <span>
+            Zone 0{activeNavIndex + 1} · {activeNavLabel}
+          </span>
+        </div>
+      )}
     </>
   );
 };

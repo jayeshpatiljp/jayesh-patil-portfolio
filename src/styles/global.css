@@ -71,18 +71,51 @@ a {
   outline-offset: 3px;
 }
 
+/* Full-Viewport Persistent 3D World */
+.world-canvas-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: auto;
+}
+
+.spatial-hud-pill {
+  position: fixed;
+  right: 24px;
+  bottom: 20px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line-divider);
+  box-shadow: var(--shadow-subtle);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  pointer-events: none;
+}
+
 /* Layout Shell */
 .app-shell {
+  position: relative;
+  z-index: 2;
   display: flex;
   min-height: 100vh;
   width: 100%;
-  background: var(--bg-paper);
+  pointer-events: none;
 }
 
 .main-content {
   flex: 1;
   min-width: 0;
-  padding: 40px 48px 80px;
+  padding: 40px 48px 96px;
+  pointer-events: none;
 }
 
 .main-inner {
@@ -92,14 +125,26 @@ a {
 
 /* Section Typography & Rules */
 .section-block {
-  padding: 56px 0;
-  border-top: 1px solid var(--line-divider);
+  padding: 64px 0;
+  border-top: 1px solid rgba(200, 206, 208, 0.75);
   scroll-margin-top: 84px;
 }
 
 .section-block:first-of-type {
   border-top: none;
-  padding-top: 8px;
+  padding-top: 12px;
+}
+
+@media (min-width: 901px) {
+  .section-hero {
+    min-height: 78vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .section-block {
+    padding: 88px 0;
+  }
 }
 
 .section-header {
@@ -109,6 +154,12 @@ a {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 28px;
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line-subtle);
+  pointer-events: auto;
 }
 
 .section-kicker {
@@ -199,7 +250,8 @@ a {
 .sidebar-rail {
   width: var(--sidebar-width);
   flex-shrink: 0;
-  background-color: var(--bg-surface);
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
   border-right: 1px solid var(--line-divider);
   padding: 32px 24px;
   position: sticky;
@@ -209,6 +261,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  pointer-events: auto;
 }
 
 .sidebar-identity {
@@ -385,10 +438,27 @@ a {
 
 /* Hero Section */
 .hero-grid {
+  width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 36px;
   align-items: center;
+}
+
+.hero-editorial-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--line-divider);
+  border-radius: var(--radius-lg);
+  padding: 32px 30px;
+  box-shadow: var(--shadow-card);
+  pointer-events: auto;
+}
+
+.hero-spatial-window {
+  position: relative;
+  min-height: 440px;
+  pointer-events: none;
 }
 
 .hero-eyebrow {
@@ -544,7 +614,8 @@ a {
 
 .impact-card {
   position: relative;
-  background: var(--bg-surface);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--line-divider);
   border-radius: var(--radius-md);
   padding: 22px 20px;
@@ -552,6 +623,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  pointer-events: auto;
   transition: transform 0.28s var(--ease-calm), border-color 0.28s var(--ease-calm),
     box-shadow 0.28s var(--ease-calm);
 }
@@ -623,8 +695,10 @@ a {
   padding: 16px 18px;
   border-radius: var(--radius-md);
   border: 1px solid var(--line-divider);
-  background: var(--bg-surface);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
   cursor: pointer;
+  pointer-events: auto;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -694,13 +768,15 @@ a {
 }
 
 .skills-matrix-card {
-  background: var(--bg-surface);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--line-divider);
   border-radius: var(--radius-md);
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  pointer-events: auto;
 }
 
 .skills-matrix-title {
@@ -748,10 +824,12 @@ a {
 
 .timeline-card {
   position: relative;
-  background: var(--bg-surface);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--line-divider);
   border-radius: var(--radius-md);
   padding: 24px;
+  pointer-events: auto;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -863,10 +941,12 @@ a {
 }
 
 .credential-card {
-  background: var(--bg-surface);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--line-divider);
   border-radius: var(--radius-md);
   padding: 20px;
+  pointer-events: auto;
 }
 
 .credential-kind {
@@ -904,11 +984,13 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: var(--bg-surface);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--line-divider);
   border-radius: var(--radius-md);
   padding: 24px;
   perspective: 900px;
+  pointer-events: auto;
 }
 
 .plaque-3d-card {
@@ -978,7 +1060,8 @@ a {
 
 /* Contact Section */
 .contact-card {
-  background: var(--bg-surface);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
   border: 1px solid var(--line-divider);
   border-radius: var(--radius-lg);
   padding: 28px;
@@ -986,6 +1069,7 @@ a {
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 24px;
   align-items: center;
+  pointer-events: auto;
 }
 
 .contact-heading {
@@ -1010,14 +1094,18 @@ a {
 
 .footer-note {
   margin-top: 40px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line-divider);
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line-divider);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
   font-size: 0.82rem;
   color: var(--ink-muted);
+  pointer-events: auto;
 }
 
 /* Fallback Diagram */
@@ -1105,6 +1193,7 @@ a {
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line-divider);
     padding: 10px 16px;
+    pointer-events: auto;
   }
 
   .mobile-brand {
@@ -1156,6 +1245,7 @@ a {
     background: var(--bg-surface);
     border-bottom: 1px solid var(--line-divider);
     padding: 16px;
+    pointer-events: auto;
   }
 
   .mobile-nav-grid {
