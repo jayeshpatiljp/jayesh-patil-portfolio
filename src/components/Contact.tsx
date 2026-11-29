@@ -1,6 +1,6 @@
 import React from 'react';
 import { profile } from '../data/resume';
-import { DownloadIcon, MailIcon, PhoneIcon } from './Icons';
+import { DownloadIcon, MailIcon } from './Icons';
 
 interface ContactProps {
   onFocusChange?: (focused: boolean) => void;
@@ -17,7 +17,7 @@ export const Contact: React.FC<ContactProps> = ({ onFocusChange }) => {
           </h2>
         </div>
         <p className="section-subtitle">
-          Direct email, phone, and downloadable PDF resume for recruiters and engineering hiring managers.
+          Direct email and downloadable PDF resume for recruiters and engineering hiring managers.
         </p>
       </div>
 
@@ -33,7 +33,7 @@ export const Contact: React.FC<ContactProps> = ({ onFocusChange }) => {
             Available for Senior Cloud &amp; Platform Engineering conversations
           </h3>
           <p className="contact-copy">
-            Based in {profile.location}. Reach out directly by email or phone, or download the complete resume PDF for immediate review.
+            Based in {profile.location}. Reach out directly by email or download the complete resume PDF for immediate review.
           </p>
         </div>
 
@@ -45,15 +45,6 @@ export const Contact: React.FC<ContactProps> = ({ onFocusChange }) => {
           >
             <MailIcon size={16} />
             <span>{profile.email}</span>
-          </a>
-
-          <a
-            href={profile.phoneHref}
-            className="btn btn-secondary"
-            aria-label={`Call ${profile.phone}`}
-          >
-            <PhoneIcon size={16} />
-            <span>{profile.phone}</span>
           </a>
 
           <a

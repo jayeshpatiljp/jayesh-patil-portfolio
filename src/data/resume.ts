@@ -57,8 +57,6 @@ export const profile = {
   subtitles: ['Senior Cloud Engineer', 'Cloud Platform Engineer', 'AWS', 'DevOps'],
   location: 'Pune, India',
   email: 'jayeshpatiljp@hotmail.com',
-  phone: '+91 7083711171',
-  phoneHref: 'tel:+917083711171',
   resumeUrl: '/resume.pdf',
   headline: 'Designing secure, scalable cloud systems that perform.',
   intro:

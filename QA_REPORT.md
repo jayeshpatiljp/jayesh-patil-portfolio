@@ -24,7 +24,7 @@
    - Tested `prefers-reduced-motion: reduce` media emulation (`canvasCount: 0`, static fallback active, plaque animation paused).
    - Tested WebGL-unavailable environment (`getContext('webgl'|'webgl2')` returning `null`) verifying `SceneFallback` renders cleanly without errors.
 6. **Links, Resume PDF, and SEO Assets**
-   - Audited all `mailto:` (`jayeshpatiljp@hotmail.com`), `tel:` (`+917083711171`), and `/resume.pdf` links.
+   - Audited all `mailto:` (`jayeshpatiljp@hotmail.com`) and `/resume.pdf` links (mobile number omitted per owner preference).
    - Verified HTTP `200` and payload integrity for `/resume.pdf` (167,260 bytes, valid `%PDF-` signature), `/og-cover.png`, `/favicon.svg`, `/robots.txt`, and `/sitemap.xml`.
 7. **Lighthouse Audits (Mobile & Desktop)**
    - Ran Google Lighthouse against the production `vite preview` server (`http://127.0.0.1:4174`).

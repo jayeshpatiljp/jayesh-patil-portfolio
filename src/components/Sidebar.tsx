@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { navSections, profile, technicalSkillGroups } from '../data/resume';
-import { DownloadIcon, MailIcon, MapPinIcon, PhoneIcon } from './Icons';
+import { DownloadIcon, MailIcon, MapPinIcon } from './Icons';
 
 interface SidebarProps {
   activeSection: string;
@@ -35,16 +35,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeSection }) => {
               >
                 <MailIcon size={15} />
                 <span>{profile.email}</span>
-              </a>
-            </li>
-            <li>
-              <a
-                className="sidebar-contact-link"
-                href={profile.phoneHref}
-                aria-label={`Call Jayesh Patil at ${profile.phone}`}
-              >
-                <PhoneIcon size={15} />
-                <span>{profile.phone}</span>
               </a>
             </li>
           </ul>
@@ -173,10 +163,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeSection }) => {
             <a className="sidebar-contact-link" href={`mailto:${profile.email}`}>
               <MailIcon size={14} />
               <span>{profile.email}</span>
-            </a>
-            <a className="sidebar-contact-link" href={profile.phoneHref}>
-              <PhoneIcon size={14} />
-              <span>{profile.phone}</span>
             </a>
           </div>
         </div>
