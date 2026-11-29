@@ -1,0 +1,39 @@
+:root {
+  /* Resume-derived color tokens */
+  --bg-paper: #F5F5F3;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #EEEEEB;
+  --bg-glass: rgba(255, 255, 255, 0.72);
+
+  --ink-primary: #263B48;
+  --ink-secondary: #435865;
+  --ink-muted: #5A6F7D; /* Maintains >= 4.5:1 contrast against #F5F5F3 */
+
+  --line-divider: #C8CED0;
+  --line-subtle: #DDE1E3;
+
+  --accent-blue: #177AC3;
+  --accent-blue-dark: #115E98;
+  --accent-blue-soft: rgba(23, 122, 195, 0.1);
+  --accent-mint: #85DED4;
+  --accent-mint-soft: rgba(133, 222, 212, 0.25);
+
+  /* Typography */
+  --font-sans: 'Inter Variable', 'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Manrope Variable', 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing & Layout */
+  --sidebar-width: 308px;
+  --content-max-width: 980px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-subtle: 0 1px 2px rgba(38, 59, 72, 0.04), 0 8px 24px rgba(38, 59, 72, 0.04);
+  --shadow-card: 0 2px 6px rgba(38, 59, 72, 0.05), 0 14px 32px rgba(38, 59, 72, 0.06);
+
+  /* Transitions */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
